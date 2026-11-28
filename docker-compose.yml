@@ -1,0 +1,18 @@
+version: '3.8'
+
+services:
+  kairos-agent:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: kairos-agent
+    ports:
+      - "8000:8000"
+    environment:
+      - GEMINI_API_KEY=${GEMINI_API_KEY}
+      - AUTH_TOKEN=${AUTH_TOKEN:-kairos-secret-token}
+      - WORKSPACE_DIR=/workspace
+    volumes:
+      # Map container workspace to a local directory on your Linux host
+      - ./workspace:/workspace
+    restart: always

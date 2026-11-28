@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Build Your Sovereign PC — Protoss</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+          colors: {
+            protoss: {
+              bg: '#fafafa',
+              card: '#ffffff',
+              border: '#e5e5e5',
+              darkBorder: '#171717',
+              accent: '#10b981',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    /* Clean, minimal scrollbar */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(0, 0, 0, 0.12); border-radius: 9999px; }
+  </style>
+</head>
+<body class="bg-neutral-50/60 text-neutral-900 font-sans antialiased min-h-screen flex flex-col selection:bg-neutral-950 selection:text-white">
+
+  <!-- ========================================================================= -->
+  <!-- MACRO NAVBAR (PROTOSS STANDARD 4-ELEMENT)                                -->
+  <!-- ========================================================================= -->
+  <nav class="sticky top-0 z-50 bg-white/90 backdrop-blur-md border-b border-neutral-200/80 px-6 py-3 flex items-center justify-between">
+    <div class="flex items-center gap-3">
+      <!-- Protoss Boson Vector Logo -->
+      <a href="/" class="flex items-center gap-2.5 group">
+        <div class="w-8 h-8 rounded-xl bg-neutral-950 flex items-center justify-center text-white font-bold text-xs shadow-xs group-hover:scale-105 transition-transform">
+          <svg class="w-4 h-4 text-emerald-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="3" fill="currentColor"/>
+            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8z" opacity="0.3"/>
+            <path d="M4.93 4.93l4.24 4.24M14.83 14.83l4.24 4.24M4.93 19.07l4.24-4.24M14.83 9.17l4.24-4.24"/>
+          </svg>
+        </div>
+        <span class="font-bold text-sm tracking-tight text-neutral-950">PROTOSS</span>
+        <span class="text-[11px] font-medium text-neutral-500 uppercase tracking-wider px-2 py-0.5 rounded-md bg-neutral-100 border border-neutral-200">
+          Hardware Configurator
+        </span>
+      </a>
+    </div>
+
+    <!-- Navigation links & Contact -->
+    <div class="flex items-center gap-6 text-xs font-medium text-neutral-600">
+      <a href="/hosting" class="hover:text-neutral-950 transition-colors">Hosting</a>
+      <a href="/commerce" class="hover:text-neutral-950 transition-colors">Commerce</a>
+      <a href="/local-ai" class="hover:text-neutral-950 transition-colors">Local AI</a>
+      <span class="text-neutral-300">|</span>
+      <span class="text-neutral-500 flex items-center gap-1.5">
+        <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+        Toronto Consignment Depot (280 Jane St)
+      </span>
+    </div>
+  </nav>
+
+  <!-- ========================================================================= -->
+  <!-- HERO BANNER                                                               -->
+  <!-- ========================================================================= -->
+  <header class="pt-10 pb-8 px-6 max-w-7xl mx-auto w-full">
+    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-semibold uppercase tracking-wider mb-3">
+      <span>● Black Friday / Cyber Monday Release</span>
+    </div>
+    <h1 class="text-4xl sm:text-5xl lg:text-[56px] leading-[1.08] font-[450] text-neutral-950 tracking-tight max-w-3xl">
+      Build Your Sovereign Workstation.
+    </h1>
+    <p class="mt-3 text-base sm:text-lg text-neutral-600 max-w-2xl leading-relaxed">
+      Enterprise ultra-compact micro hardware. Zero telemetry. Physical compute you own outright starting at $100 CAD.
+    </p>
+  </header>
+
+  <!-- ========================================================================= -->
+  <!-- MAIN 2-COLUMN CONFIGURATOR GRID (DELL-INSPIRED SPLIT)                    -->
+  <!-- ========================================================================= -->
+  <main class="flex-1 max-w-7xl mx-auto w-full px-6 pb-20">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+      
+      <!-- ===================================================================== -->
+      <!-- LEFT COLUMN: STICKY PRODUCT PREVIEW & LIVE PRICING SUMMARY (5 COLS)  -->
+      <!-- ===================================================================== -->
+      <div class="lg:col-span-5 lg:sticky lg:top-20 space-y-6">
+        
+        <!-- Interactive Hardware Showcase Card -->
+        <div class="bg-white border border-neutral-200 rounded-3xl p-6 shadow-xs overflow-hidden relative">
+          
+          <!-- Image Box with Light Backdrop -->
+          <div class="h-64 sm:h-72 w-full bg-gradient-to-b from-neutral-50 to-neutral-100/60 rounded-2xl flex items-center justify-center p-6 relative overflow-hidden border border-neutral-100">
+            <img id="imgChassis" 
+                 src="/images/lenovo-thinkcentre.png" 
+                 alt="Selected PC Chassis" 
+                 class="max-h-full max-w-full object-contain filter drop-shadow-xl transition-all duration-300 transform hover:scale-105" />
+            
+            <!-- Floating Form-Factor Pill -->
+            <div class="absolute top-3 left-3 bg-white/90 backdrop-blur-md border border-neutral-200 px-2.5 py-1 rounded-full text-[11px] font-semibold text-neutral-800 shadow-2xs">
+              <span id="lblChassisBadge">Lenovo ThinkCentre 1L Tiny</span>
+            </div>
+
+            <!-- Certified Refurbished Badge -->
+            <div class="absolute bottom-3 right-3 bg-neutral-950 text-white px-2.5 py-1 rounded-full text-[10px] font-semibold tracking-wide uppercase">
+              ISO 14001 Certified Refurb
+            </div>
+          </div>
+
+          <!-- Live Price Banner -->
+          <div class="mt-6 pt-5 border-t border-neutral-100 flex items-baseline justify-between">
+            <div>
+              <div class="flex items-center gap-2">
+                <span class="text-xs text-neutral-400 line-through" id="lblStrikethrough">CAD $150</span>
+                <span class="text-xs font-semibold px-2 py-0.5 rounded-md bg-emerald-50 text-emerald-700 border border-emerald-200">
+                  Save $50
+                </span>
+              </div>
+              <div class="text-3xl sm:text-4xl font-bold text-neutral-950 tracking-tight mt-1" id="lblTotalPrice">
+                CAD $100.00
+              </div>
+            </div>
+            <div class="text-right text-[11px] text-neutral-500 leading-tight">
+              <span>One-time purchase</span><br>
+              <span class="text-emerald-700 font-semibold">$0 monthly subscriptions</span>
+            </div>
+          </div>
+
+          <!-- Selected Specifications Live Feed -->
+          <div class="mt-5 space-y-2 bg-neutral-50 rounded-2xl p-4 border border-neutral-200/80 text-xs">
+            <div class="font-bold text-neutral-900 uppercase tracking-wider text-[10px] mb-2 flex items-center justify-between">
+              <span>Active Configuration</span>
+              <span class="text-neutral-400 font-normal">Custom Built</span>
+            </div>
+            <div class="flex justify-between text-neutral-700">
+              <span class="text-neutral-500">Chassis:</span>
+              <span class="font-medium text-right" id="summaryChassis">Lenovo ThinkCentre M710q Tiny</span>
+            </div>
+            <div class="flex justify-between text-neutral-700">
+              <span class="text-neutral-500">Compute:</span>
+              <span class="font-medium">Intel Core i5 (Quad-Core) • 8GB • 256GB SSD</span>
+            </div>
+            <div class="flex justify-between text-neutral-700">
+              <span class="text-neutral-500">Operating System:</span>
+              <span class="font-medium text-right" id="summaryOS">Raw Hardware (Blank Disk)</span>
+            </div>
+            <div class="flex justify-between text-neutral-700">
+              <span class="text-neutral-500">Intelligence:</span>
+              <span class="font-medium text-right" id="summaryAI">None (Standard OS)</span>
+            </div>
+          </div>
+
+          <!-- Conversion Action Button -->
+          <div class="mt-6 space-y-2.5">
+            <button onclick="handleOrder()" class="w-full py-3.5 px-6 rounded-xl bg-neutral-950 hover:bg-neutral-800 text-white font-bold text-sm tracking-wide shadow-sm hover:shadow transition-all flex items-center justify-center gap-2 group">
+              <span>Order Workstation</span>
+              <span class="text-neutral-400 group-hover:text-white transition-colors">→</span>
+            </button>
+            
+            <p class="text-center text-[11px] text-neutral-500">
+              30-Day Hardware Depot Warranty • 100% Satisfaction Guarantee
+            </p>
+          </div>
+
+          <!-- Local Pickup / Delivery Notice -->
+          <div class="mt-5 pt-4 border-t border-neutral-100 flex items-start gap-2.5 text-xs text-neutral-600">
+            <span class="text-base">📍</span>
+            <div>
+              <span class="font-semibold text-neutral-900">Same-Day Pickup Available:</span>
+              <p class="text-neutral-500 text-[11px] mt-0.5">
+                Ready in 2 hours at <strong>Computation Ltd</strong> (280 Jane St, Toronto, ON M6S 3Z2). Free in-store demonstration.
+              </p>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+
+      <!-- ===================================================================== -->
+      <!-- RIGHT COLUMN: STEP-BY-STEP MODULAR CONFIGURATOR (7 COLS)             -->
+      <!-- ===================================================================== -->
+      <div class="lg:col-span-7 space-y-8">
+        
+        <!-- ------------------------------------------------------------------- -->
+        <!-- STEP 1: CHOOSE BASE MICRO CHASSIS                                   -->
+        <!-- ------------------------------------------------------------------- -->
+        <section class="bg-white border border-neutral-200 rounded-3xl p-6 shadow-xs space-y-4">
+          <div class="flex items-center justify-between border-b border-neutral-100 pb-3">
+            <div>
+              <div class="text-[11px] font-bold uppercase tracking-wider text-neutral-400">Step 1</div>
+              <h2 class="text-xl font-bold text-neutral-950">Choose Base Micro Chassis</h2>
+            </div>
+            <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-neutral-100 text-neutral-800 border border-neutral-200">
+              Base Price: CAD $100.00
+            </span>
+          </div>
+          <p class="text-xs text-neutral-500">
+            Ultra-compact 1-liter enterprise form factors. Whisper-quiet (&lt;22 dB), 65W low power consumption, DisplayPort/HDMI dual-monitor support.
+          </p>
+
+          <!-- Chassis Options -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 pt-2">
+            
+            <!-- Option A: Lenovo ThinkCentre -->
+            <div id="cardLenovo" onclick="selectChassis('lenovo')" 
+                 class="cursor-pointer p-4 rounded-2xl border-2 border-neutral-950 bg-white shadow-xs transition-all flex flex-col justify-between relative">
+              <div class="space-y-1">
+                <div class="flex items-center justify-between">
+                  <h3 class="font-bold text-sm text-neutral-950">Lenovo ThinkCentre Tiny</h3>
+                  <span class="w-4 h-4 rounded-full border-2 border-neutral-950 flex items-center justify-center">
+                    <span id="dotLenovo" class="w-2 h-2 rounded-full bg-neutral-950"></span>
+                  </span>
+                </div>
+                <p class="text-xs text-neutral-500">M710q / M910q Ultra-Compact</p>
+                <div class="text-[11px] text-neutral-600 pt-2 space-y-1">
+                  <div>• Front dual USB 3.0 + Headphone Jack</div>
+                  <div>• Ruggedized MIL-SPEC metal chassis</div>
+                  <div>• Horizontal or vertical desk stance</div>
+                </div>
+              </div>
+              <div class="mt-4 pt-2 border-t border-neutral-100 flex items-center justify-between text-xs">
+                <span class="font-semibold text-neutral-900">CAD $100</span>
+                <span class="text-emerald-700 font-semibold text-[11px]">In Stock (Jane St)</span>
+              </div>
+            </div>
+
+            <!-- Option B: Dell OptiPlex -->
+            <div id="cardDell" onclick="selectChassis('dell')" 
+                 class="cursor-pointer p-4 rounded-2xl border border-neutral-200 bg-neutral-50/50 hover:bg-white hover:border-neutral-300 shadow-2xs transition-all flex flex-col justify-between relative">
+              <div class="space-y-1">
+                <div class="flex items-center justify-between">
+                  <h3 class="font-bold text-sm text-neutral-950">Dell OptiPlex Micro</h3>
+                  <span class="w-4 h-4 rounded-full border border-neutral-300 flex items-center justify-center">
+                    <span id="dotDell" class="w-2 h-2 rounded-full bg-transparent"></span>
+                  </span>
+                </div>
+                <p class="text-xs text-neutral-500">3050 / 5050 / 7050 Micro</p>
+                <div class="text-[11px] text-neutral-600 pt-2 space-y-1">
+                  <div>• Diamond mesh front cooling intake</div>
+                  <div>• Front USB-C + USB 3.0 SuperSpeed</div>
+                  <div>• Tool-less thumb-screw chassis entry</div>
+                </div>
+              </div>
+              <div class="mt-4 pt-2 border-t border-neutral-100 flex items-center justify-between text-xs">
+                <span class="font-semibold text-neutral-900">CAD $100</span>
+                <span class="text-emerald-700 font-semibold text-[11px]">In Stock (Jane St)</span>
+              </div>
+            </div>
+
+          </div>
+        </section>
+
+        <!-- ------------------------------------------------------------------- -->
+        <!-- STEP 2: OPERATING SYSTEM & PRODUCTIVITY SUITE                       -->
+        <!-- ------------------------------------------------------------------- -->
+        <section class="bg-white border border-neutral-200 rounded-3xl p-6 shadow-xs space-y-4">
+          <div class="flex items-center justify-between border-b border-neutral-100 pb-3">
+            <div>
+              <div class="text-[11px] font-bold uppercase tracking-wider text-neutral-400">Step 2</div>
+              <h2 class="text-xl font-bold text-neutral-950">Operating System &amp; Software Suite</h2>
+            </div>
+            <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200">
+              Recommended: Windows Killer
+            </span>
+          </div>
+          <p class="text-xs text-neutral-500">
+            Choose whether you want raw hardware to install your own OS, or our complete turn-key Linux Mint workstation installation.
+          </p>
+
+          <div class="space-y-3 pt-2">
+            
+            <!-- Option 2A: Raw Hardware ($0) -->
+            <div id="cardOsRaw" onclick="selectOS('raw')" 
+                 class="cursor-pointer p-4 rounded-2xl border-2 border-neutral-950 bg-white shadow-xs transition-all flex items-start justify-between">
+              <div class="space-y-1 pr-4">
+                <div class="flex items-center gap-2">
+                  <h3 class="font-bold text-sm text-neutral-950">Raw Hardware (Blank Disk)</h3>
+                  <span class="text-[10px] uppercase font-bold px-2 py-0.5 rounded bg-neutral-100 text-neutral-600">Base</span>
+                </div>
+                <p class="text-xs text-neutral-500">
+                  Drive is securely wiped (NIST 800-88 compliant). Perfect for homelabbers, sysadmins, or installing your own distribution.
+                </p>
+              </div>
+              <div class="text-right shrink-0">
+                <span class="text-xs font-bold text-neutral-900">+$0 CAD</span>
+              </div>
+            </div>
+
+            <!-- Option 2B: Windows/Mac Killer Package (+ $100) -->
+            <div id="cardOsMint" onclick="selectOS('mint')" 
+                 class="cursor-pointer p-4 rounded-2xl border border-neutral-200 bg-neutral-50/50 hover:bg-white hover:border-neutral-300 shadow-2xs transition-all flex items-start justify-between">
+              <div class="space-y-1.5 pr-4">
+                <div class="flex items-center gap-2">
+                  <h3 class="font-bold text-sm text-neutral-950">Windows / macOS Killer Package</h3>
+                  <span class="text-[10px] uppercase font-bold px-2 py-0.5 rounded-full bg-pastel-mint text-pastel-mintText border border-pastel-mintBorder">
+                    Turnkey Ready
+                  </span>
+                </div>
+                <p class="text-xs text-neutral-600 leading-relaxed">
+                  Turnkey <strong>Linux Mint 22 Cinnamon</strong> installation. Fully configured with everyday desktop essentials:
+                </p>
+                <div class="grid grid-cols-2 gap-x-4 gap-y-1 text-[11px] text-neutral-600 pt-1 font-mono">
+                  <div>✓ Mozilla Firefox (Ad-blocked)</div>
+                  <div>✓ LibreOffice (Word/Excel compatible)</div>
+                  <div>✓ VLC Media Player</div>
+                  <div>✓ Thunderbird Mail</div>
+                  <div>✓ GIMP Photo Editor</div>
+                  <div>✓ Lifetime $0 OS License (Zero Telemetry)</div>
+                </div>
+              </div>
+              <div class="text-right shrink-0">
+                <span class="text-xs font-bold text-neutral-950">+CAD $100.00</span>
+                <div class="text-[10px] text-emerald-700 font-medium mt-0.5">Includes full setup</div>
+              </div>
+            </div>
+
+          </div>
+        </section>
+
+        <!-- ------------------------------------------------------------------- -->
+        <!-- STEP 3: INTELLIGENCE & SOVEREIGN COPILOT                            -->
+        <!-- ------------------------------------------------------------------- -->
+        <section class="bg-white border border-neutral-200 rounded-3xl p-6 shadow-xs space-y-4">
+          <div class="flex items-center justify-between border-b border-neutral-100 pb-3">
+            <div>
+              <div class="text-[11px] font-bold uppercase tracking-wider text-neutral-400">Step 3</div>
+              <h2 class="text-xl font-bold text-neutral-950">Intelligence &amp; Operating System Copilot</h2>
+            </div>
+            <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-purple-50 text-purple-800 border border-purple-200">
+              The Sovereign Core
+            </span>
+          </div>
+          <p class="text-xs text-neutral-500">
+            Augment your workstation with the native Mint OS Copilot: an attached terminal companion with perpetual memory that learns you from Day 1.
+          </p>
+
+          <div class="space-y-3 pt-2">
+            
+            <!-- Option 3A: Standard Desktop ($0) -->
+            <div id="cardAiNone" onclick="selectAI('none')" 
+                 class="cursor-pointer p-4 rounded-2xl border-2 border-neutral-950 bg-white shadow-xs transition-all flex items-start justify-between">
+              <div class="space-y-1 pr-4">
+                <div class="flex items-center gap-2">
+                  <h3 class="font-bold text-sm text-neutral-950">Standard Desktop (No AI)</h3>
+                </div>
+                <p class="text-xs text-neutral-500">
+                  Standard operating system without the integrated dual-pane assistant or perpetual memory vault.
+                </p>
+              </div>
+              <div class="text-right shrink-0">
+                <span class="text-xs font-bold text-neutral-900">+$0 CAD</span>
+              </div>
+            </div>
+
+            <!-- Option 3B: Mint Copilot Studio Augmented (+ $150) -->
+            <div id="cardAiMint" onclick="selectAI('copilot')" 
+                 class="cursor-pointer p-4 rounded-2xl border border-neutral-200 bg-neutral-50/50 hover:bg-white hover:border-neutral-300 shadow-2xs transition-all flex items-start justify-between">
+              <div class="space-y-2 pr-4">
+                <div class="flex items-center gap-2">
+                  <h3 class="font-bold text-sm text-neutral-950">AI Augmented: Mint OS Copilot Studio</h3>
+                  <span class="text-[10px] uppercase font-bold px-2 py-0.5 rounded-full bg-purple-100 text-purple-900 border border-purple-200">
+                    Flagship
+                  </span>
+                </div>
+                <p class="text-xs text-neutral-600 leading-relaxed">
+                  Pre-installed <strong>Mint Sovereign Studio</strong> running directly on bare metal:
+                </p>
+                <div class="space-y-1.5 text-[11px] text-neutral-700">
+                  <div class="flex items-center gap-2">
+                    <span class="text-emerald-600 font-bold">✓</span>
+                    <span><strong>Attached Live Terminal</strong> (`/dev/pts/1`): Watch the agent drive bash in real-time.</span>
+                  </div>
+                  <div class="flex items-center gap-2">
+                    <span class="text-emerald-600 font-bold">✓</span>
+                    <span><strong>4-Tier Human Review</strong>: Request Review, Default, Auto (Preview), and Turbo modes.</span>
+                  </div>
+                  <div class="flex items-center gap-2">
+                    <span class="text-emerald-600 font-bold">✓</span>
+                    <span><strong>Perpetual Memory Vault</strong> (`~/sovereign/`): Learns your hardware, files, and preferences permanently.</span>
+                  </div>
+                  <div class="flex items-center gap-2">
+                    <span class="text-emerald-600 font-bold">✓</span>
+                    <span><strong>Multi-Model Frontier Ready</strong>: Gemini 2.0 Flash / DeepSeek-V3 + Gemini 4 Argon / DeepSeek 4.1.</span>
+                  </div>
+                  <div class="flex items-center gap-2">
+                    <span class="text-emerald-600 font-bold">✓</span>
+                    <span><strong>Includes $5 Starter Token</strong>: ~6-12 months of daily assistance + 1-click upgrade to offline Local Ollama.</span>
+                  </div>
+                </div>
+              </div>
+              <div class="text-right shrink-0">
+                <span class="text-xs font-bold text-neutral-950">+CAD $150.00</span>
+                <div class="text-[10px] text-purple-700 font-medium mt-0.5">Pre-provisioned</div>
+              </div>
+            </div>
+
+          </div>
+        </section>
+
+      </div>
+
+    </div>
+  </main>
+
+  <!-- ========================================================================= -->
+  <!-- JAVASCRIPT CONTROLLER                                                     -->
+  <!-- ========================================================================= -->
+  <script>
+    // Configurator state
+    let state = {
+      chassis: 'lenovo',   // 'lenovo' | 'dell'
+      os: 'raw',           // 'raw' ($0) | 'mint' ($100)
+      ai: 'none',          // 'none' ($0) | 'copilot' ($150)
+    };
+
+    const prices = {
+      base: 100,
+      os: { raw: 0, mint: 100 },
+      ai: { none: 0, copilot: 150 },
+    };
+
+    function selectChassis(type) {
+      state.chassis = type;
+      const isLenovo = type === 'lenovo';
+
+      // Update Card Styles
+      document.getElementById('cardLenovo').className = isLenovo 
+        ? "cursor-pointer p-4 rounded-2xl border-2 border-neutral-950 bg-white shadow-xs transition-all flex flex-col justify-between relative"
+        : "cursor-pointer p-4 rounded-2xl border border-neutral-200 bg-neutral-50/50 hover:bg-white hover:border-neutral-300 shadow-2xs transition-all flex flex-col justify-between relative";
+
+      document.getElementById('cardDell').className = !isLenovo 
+        ? "cursor-pointer p-4 rounded-2xl border-2 border-neutral-950 bg-white shadow-xs transition-all flex flex-col justify-between relative"
+        : "cursor-pointer p-4 rounded-2xl border border-neutral-200 bg-neutral-50/50 hover:bg-white hover:border-neutral-300 shadow-2xs transition-all flex flex-col justify-between relative";
+
+      // Update Radio Dots
+      document.getElementById('dotLenovo').className = isLenovo ? "w-2 h-2 rounded-full bg-neutral-950" : "w-2 h-2 rounded-full bg-transparent";
+      document.getElementById('dotDell').className = !isLenovo ? "w-2 h-2 rounded-full bg-neutral-950" : "w-2 h-2 rounded-full bg-transparent";
+
+      // Update Preview Image & Labels
+      const img = document.getElementById('imgChassis');
+      const badge = document.getElementById('lblChassisBadge');
+      const summary = document.getElementById('summaryChassis');
+
+      if (isLenovo) {
+        img.src = "/images/lenovo-thinkcentre.png";
+        badge.innerText = "Lenovo ThinkCentre 1L Tiny";
+        summary.innerText = "Lenovo ThinkCentre M710q Tiny";
+      } else {
+        img.src = "/images/dell-optiplex.png";
+        badge.innerText = "Dell OptiPlex Micro Chassis";
+        summary.innerText = "Dell OptiPlex 3050 Micro";
+      }
+
+      updatePricing();
+    }
+
+    function selectOS(type) {
+      state.os = type;
+      const isMint = type === 'mint';
+
+      document.getElementById('cardOsRaw').className = !isMint
+        ? "cursor-pointer p-4 rounded-2xl border-2 border-neutral-950 bg-white shadow-xs transition-all flex items-start justify-between"
+        : "cursor-pointer p-4 rounded-2xl border border-neutral-200 bg-neutral-50/50 hover:bg-white hover:border-neutral-300 shadow-2xs transition-all flex items-start justify-between";
+
+      document.getElementById('cardOsMint').className = isMint
+        ? "cursor-pointer p-4 rounded-2xl border-2 border-neutral-950 bg-white shadow-xs transition-all flex items-start justify-between"
+        : "cursor-pointer p-4 rounded-2xl border border-neutral-200 bg-neutral-50/50 hover:bg-white hover:border-neutral-300 shadow-2xs transition-all flex items-start justify-between";
+
+      document.getElementById('summaryOS').innerText = isMint 
+        ? "Linux Mint 22 (Full Suite)" 
+        : "Raw Hardware (Blank Disk)";
+
+      updatePricing();
+    }
+
+    function selectAI(type) {
+      state.ai = type;
+      const isCopilot = type === 'copilot';
+
+      document.getElementById('cardAiNone').className = !isCopilot
+        ? "cursor-pointer p-4 rounded-2xl border-2 border-neutral-950 bg-white shadow-xs transition-all flex items-start justify-between"
+        : "cursor-pointer p-4 rounded-2xl border border-neutral-200 bg-neutral-50/50 hover:bg-white hover:border-neutral-300 shadow-2xs transition-all flex items-start justify-between";
+
+      document.getElementById('cardAiMint').className = isCopilot
+        ? "cursor-pointer p-4 rounded-2xl border-2 border-neutral-950 bg-white shadow-xs transition-all flex items-start justify-between"
+        : "cursor-pointer p-4 rounded-2xl border border-neutral-200 bg-neutral-50/50 hover:bg-white hover:border-neutral-300 shadow-2xs transition-all flex items-start justify-between";
+
+      document.getElementById('summaryAI').innerText = isCopilot 
+        ? "Mint OS Copilot Studio + Vault" 
+        : "None (Standard OS)";
+
+      updatePricing();
+    }
+
+    function updatePricing() {
+      const total = prices.base + prices.os[state.os] + prices.ai[state.ai];
+      const strikethrough = 150 + prices.os[state.os] + prices.ai[state.ai];
+
+      document.getElementById('lblTotalPrice').innerText = `CAD $${total}.00`;
+      document.getElementById('lblStrikethrough').innerText = `CAD $${strikethrough}`;
+    }
+
+    function handleOrder() {
+      const total = prices.base + prices.os[state.os] + prices.ai[state.ai];
+      alert(`Workstation Selected: CAD $${total}.00\n\nChassis: ${state.chassis.toUpperCase()}\nOS: ${state.os === 'mint' ? 'Linux Mint 22 Suite' : 'Raw Hardware'}\nIntelligence: ${state.ai === 'copilot' ? 'Mint OS Copilot + Memory Vault' : 'Standard'}\n\nRedirecting to Helcim Secure Checkout / Reservation at 280 Jane St...`);
+    }
+  </script>
+</body>
+</html>
+

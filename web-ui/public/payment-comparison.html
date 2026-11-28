@@ -1,0 +1,891 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Helcim vs. Square vs. Moneris | Canadian SMB Payment Intelligence</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-dark: #07090e;
+      --bg-surface: #0e121c;
+      --bg-card: rgba(18, 24, 38, 0.7);
+      --border: rgba(255, 255, 255, 0.08);
+      --border-glow: rgba(16, 185, 129, 0.3);
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --text-dim: #64748b;
+      --helcim-green: #10b981;
+      --helcim-glow: rgba(16, 185, 129, 0.15);
+      --square-indigo: #818cf8;
+      --square-glow: rgba(99, 102, 241, 0.12);
+      --moneris-red: #f43f5e;
+      --moneris-glow: rgba(244, 63, 94, 0.12);
+      --accent-gold: #f59e0b;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      min-height: 100vh;
+      overflow-x: hidden;
+      line-height: 1.5;
+      background-image: 
+        radial-gradient(ellipse 80% 50% at 50% -20%, rgba(16, 185, 129, 0.12), transparent),
+        radial-gradient(ellipse 60% 40% at 90% 80%, rgba(99, 102, 241, 0.08), transparent);
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 32px 20px 80px 20px;
+    }
+
+    /* Header & Badges */
+    .header {
+      text-align: center;
+      margin-bottom: 48px;
+    }
+
+    .badge-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      background: rgba(16, 185, 129, 0.1);
+      border: 1px solid rgba(16, 185, 129, 0.3);
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--helcim-green);
+      margin-bottom: 20px;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+    }
+
+    .flag-icon {
+      font-size: 14px;
+    }
+
+    h1 {
+      font-family: 'Outfit', sans-serif;
+      font-size: clamp(32px, 5vw, 56px);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+      margin-bottom: 16px;
+    }
+
+    h1 span.highlight {
+      background: linear-gradient(135deg, #34d399 0%, #10b981 50%, #059669 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .subtitle {
+      font-size: clamp(16px, 2vw, 19px);
+      color: var(--text-muted);
+      max-width: 680px;
+      margin: 0 auto;
+    }
+
+    /* Soundbite Quick Quote Box */
+    .soundbite-card {
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.08), rgba(99, 102, 241, 0.04));
+      border: 1px solid rgba(16, 185, 129, 0.25);
+      border-radius: 16px;
+      padding: 24px;
+      margin-bottom: 48px;
+      position: relative;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.3);
+    }
+
+    .soundbite-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+
+    .soundbite-title {
+      font-size: 13px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--helcim-green);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .copy-btn {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      padding: 6px 14px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.2s ease;
+    }
+
+    .copy-btn:hover {
+      background: rgba(255, 255, 255, 0.15);
+      border-color: rgba(255, 255, 255, 0.3);
+    }
+
+    .soundbite-quote {
+      font-size: clamp(15px, 2vw, 18px);
+      font-weight: 500;
+      color: #e2e8f0;
+      line-height: 1.6;
+    }
+
+    /* Interactive Calculator Section */
+    .calc-section {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 36px;
+      margin-bottom: 56px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+    }
+
+    .calc-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+    }
+
+    @media (max-width: 860px) {
+      .calc-grid {
+        grid-template-columns: 1fr;
+        gap: 32px;
+      }
+      .calc-section {
+        padding: 24px;
+      }
+    }
+
+    .calc-controls {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .control-group {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .control-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .control-val {
+      font-family: 'JetBrains Mono', monospace;
+      color: var(--text-main);
+      font-size: 17px;
+      font-weight: 700;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      height: 8px;
+      background: #1e293b;
+      border-radius: 4px;
+      outline: none;
+      -webkit-appearance: none;
+      cursor: pointer;
+    }
+
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: var(--helcim-green);
+      border: 3px solid #0f172a;
+      box-shadow: 0 0 10px rgba(16, 185, 129, 0.6);
+      cursor: pointer;
+      transition: transform 0.1s;
+    }
+
+    input[type="range"]::-webkit-slider-thumb:hover {
+      transform: scale(1.15);
+    }
+
+    /* Calculator Results HUD */
+    .calc-results {
+      background: var(--bg-card);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: 18px;
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .savings-banner {
+      text-align: center;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 24px;
+    }
+
+    .savings-tag {
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--helcim-green);
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .savings-val {
+      font-family: 'Outfit', sans-serif;
+      font-size: clamp(36px, 5vw, 48px);
+      font-weight: 800;
+      color: #34d399;
+      line-height: 1;
+      text-shadow: 0 0 25px rgba(16, 185, 129, 0.35);
+    }
+
+    .savings-sub {
+      font-size: 13px;
+      color: var(--text-dim);
+      margin-top: 6px;
+    }
+
+    /* Comparison Bars */
+    .bars-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .bar-row {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .bar-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .bar-track {
+      height: 10px;
+      background: #1e293b;
+      border-radius: 5px;
+      overflow: hidden;
+      display: flex;
+    }
+
+    .bar-fill {
+      height: 100%;
+      border-radius: 5px;
+      transition: width 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .bar-fill.helcim { background: linear-gradient(90deg, #059669, #10b981); }
+    .bar-fill.square { background: linear-gradient(90deg, #6366f1, #818cf8); }
+    .bar-fill.moneris { background: linear-gradient(90deg, #e11d48, #f43f5e); }
+
+    /* The 3 Core Killers Cards */
+    .section-title {
+      font-family: 'Outfit', sans-serif;
+      font-size: clamp(24px, 3.5vw, 36px);
+      font-weight: 800;
+      text-align: center;
+      margin-bottom: 12px;
+      letter-spacing: -0.02em;
+    }
+
+    .section-subtitle {
+      text-align: center;
+      color: var(--text-muted);
+      margin-bottom: 36px;
+      max-width: 600px;
+      margin-left: auto;
+      margin-right: auto;
+      font-size: 15px;
+    }
+
+    .traps-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 24px;
+      margin-bottom: 64px;
+    }
+
+    .trap-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      transition: transform 0.2s, border-color 0.2s;
+    }
+
+    .trap-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(255, 255, 255, 0.2);
+    }
+
+    .trap-card.helcim-card {
+      border-color: rgba(16, 185, 129, 0.3);
+      background: linear-gradient(180deg, rgba(16, 185, 129, 0.04), var(--bg-surface));
+    }
+
+    .trap-badge {
+      align-self: flex-start;
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+    }
+
+    .trap-badge.square { background: var(--square-glow); color: var(--square-indigo); border: 1px solid rgba(129, 140, 248, 0.3); }
+    .trap-badge.moneris { background: var(--moneris-glow); color: var(--moneris-red); border: 1px solid rgba(244, 63, 94, 0.3); }
+    .trap-badge.helcim { background: var(--helcim-glow); color: var(--helcim-green); border: 1px solid rgba(16, 185, 129, 0.3); }
+
+    .trap-title {
+      font-family: 'Outfit', sans-serif;
+      font-size: 20px;
+      font-weight: 700;
+      line-height: 1.25;
+    }
+
+    .trap-desc {
+      font-size: 14px;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+
+    .trap-metric {
+      background: rgba(0, 0, 0, 0.3);
+      border-radius: 12px;
+      padding: 14px 16px;
+      border: 1px solid rgba(255, 255, 255, 0.04);
+      margin-top: auto;
+    }
+
+    .metric-label {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--text-dim);
+      margin-bottom: 4px;
+    }
+
+    .metric-value {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    /* Detailed Table */
+    .table-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      overflow: hidden;
+      margin-bottom: 64px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+    }
+
+    .table-responsive {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 14px;
+    }
+
+    th, td {
+      padding: 18px 20px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    th {
+      font-family: 'Outfit', sans-serif;
+      font-size: 15px;
+      font-weight: 700;
+      background: rgba(255, 255, 255, 0.02);
+      color: var(--text-muted);
+    }
+
+    th.highlight-col, td.highlight-col {
+      background: rgba(16, 185, 129, 0.04);
+      border-left: 1px solid rgba(16, 185, 129, 0.15);
+      border-right: 1px solid rgba(16, 185, 129, 0.15);
+    }
+
+    td.feature-label {
+      font-weight: 600;
+      color: var(--text-main);
+      width: 28%;
+    }
+
+    .pill-win {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: #34d399;
+      font-weight: 700;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 13.5px;
+    }
+
+    .pill-loss {
+      color: var(--text-dim);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 13.5px;
+    }
+
+    .pill-danger {
+      color: #fb7185;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 13.5px;
+      font-weight: 600;
+    }
+
+    /* Footer Callout */
+    .cta-card {
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.12), rgba(14, 18, 28, 0.8));
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      border-radius: 24px;
+      padding: 40px;
+      text-align: center;
+      position: relative;
+    }
+
+    .cta-title {
+      font-family: 'Outfit', sans-serif;
+      font-size: 28px;
+      font-weight: 800;
+      margin-bottom: 12px;
+    }
+
+    .cta-sub {
+      color: var(--text-muted);
+      max-width: 640px;
+      margin: 0 auto 24px auto;
+      font-size: 15px;
+    }
+
+    .cta-actions {
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      background: var(--helcim-green);
+      color: #064e3b;
+      font-weight: 700;
+      padding: 12px 28px;
+      border-radius: 12px;
+      text-decoration: none;
+      font-size: 15px;
+      transition: all 0.2s ease;
+      box-shadow: 0 4px 20px rgba(16, 185, 129, 0.4);
+    }
+
+    .btn-primary:hover {
+      background: #34d399;
+      transform: translateY(-2px);
+    }
+
+    /* Toast Notification */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: #10b981;
+      color: #064e3b;
+      padding: 12px 20px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 14px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+      transform: translateY(100px);
+      opacity: 0;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      z-index: 999;
+    }
+
+    .toast.show {
+      transform: translateY(0);
+      opacity: 1;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <!-- Header -->
+    <header class="header">
+      <div class="badge-wrap">
+        <span class="flag-icon">🇨🇦</span> Independent Canadian Payment Intelligence
+      </div>
+      <h1>Why <span class="highlight">Helcim</span> Wins Over Square & Moneris</h1>
+      <p class="subtitle">
+        How Canadian high-street merchants are bleeding $3,000–$6,000+ every year on hidden debit markups and perpetual terminal rentals.
+      </p>
+    </header>
+
+    <!-- 20-Second Street Soundbite Box -->
+    <div class="soundbite-card">
+      <div class="soundbite-header">
+        <div class="soundbite-title">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" x2="12" y1="19" y2="22"/></svg>
+          The 20-Second Street Pitch (Memorize or Recite to Owners)
+        </div>
+        <button class="copy-btn" id="copySoundbiteBtn" onclick="copyPitch()">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+          Copy Pitch
+        </button>
+      </div>
+      <div class="soundbite-quote" id="pitchText">
+        "Square charges you a flat 2.6% on everything—even when a customer taps a debit card that only costs 10 cents to process. Square pockets that margin. Moneris locks you into 3-year contracts with $40/month terminal rentals and surprise fees. Helcim is a Canadian company giving you true wholesale bank rates (Interchange-Plus): debit taps cost pennies instead of percentages, there are zero monthly fees, and no contracts. For a shop doing $30k/month, it usually puts $300 to $500 cash back in your pocket every month."
+      </div>
+    </div>
+
+    <!-- Live Interactive Calculator -->
+    <div class="calc-section">
+      <h2 style="font-family: 'Outfit', sans-serif; font-size: 24px; font-weight: 800; margin-bottom: 6px;">Live High-Street Fee & Savings Calculator</h2>
+      <p style="color: var(--text-muted); font-size: 14px; margin-bottom: 28px;">Adjust your monthly numbers to see real wholesale vs flat-rate fees in real time:</p>
+
+      <div class="calc-grid">
+        <!-- Controls -->
+        <div class="calc-controls">
+          <div class="control-group">
+            <div class="control-label">
+              <span>Monthly Card Volume</span>
+              <span class="control-val" id="volVal">$30,000 / mo</span>
+            </div>
+            <input type="range" id="volSlider" min="5000" max="120000" step="1000" value="30000">
+          </div>
+
+          <div class="control-group">
+            <div class="control-label">
+              <span>Average Ticket Size</span>
+              <span class="control-val" id="ticketVal">$45.00</span>
+            </div>
+            <input type="range" id="ticketSlider" min="10" max="150" step="5" value="45">
+          </div>
+
+          <div class="control-group">
+            <div class="control-label">
+              <span>Canadian Interac Debit %</span>
+              <span class="control-val" id="debitVal">60% Debit</span>
+            </div>
+            <input type="range" id="debitSlider" min="10" max="90" step="5" value="60">
+            <div style="font-size: 11px; color: var(--text-dim);">Average Canadian cafe/retail is 55%–70% Interac Debit.</div>
+          </div>
+        </div>
+
+        <!-- Results HUD -->
+        <div class="calc-results">
+          <div class="savings-banner">
+            <div class="savings-tag">Estimated Annual Cash Reclaimed With Helcim</div>
+            <div class="savings-val" id="annualSavings">$3,960 / yr</div>
+            <div class="savings-sub" id="monthlySavings">That's ≈ $330.00 saved every single month!</div>
+          </div>
+
+          <!-- Side by Side Bars -->
+          <div class="bars-wrap">
+            <div class="bar-row">
+              <div class="bar-meta">
+                <span style="color: #34d399;">Helcim (Wholesale Interchange-Plus)</span>
+                <span class="control-val" id="helcimCost">$384 / mo</span>
+              </div>
+              <div class="bar-track">
+                <div class="bar-fill helcim" id="helcimBar" style="width: 50%;"></div>
+              </div>
+            </div>
+
+            <div class="bar-row">
+              <div class="bar-meta">
+                <span style="color: #818cf8;">Square (Flat 2.6% + 10¢)</span>
+                <span class="control-val" id="squareCost">$780 / mo</span>
+              </div>
+              <div class="bar-track">
+                <div class="bar-fill square" id="squareBar" style="width: 90%;"></div>
+              </div>
+            </div>
+
+            <div class="bar-row">
+              <div class="bar-meta">
+                <span style="color: #f43f5e;">Moneris (Tiered + $45/mo Terminal Rental)</span>
+                <span class="control-val" id="monerisCost">$715 / mo</span>
+              </div>
+              <div class="bar-track">
+                <div class="bar-fill moneris" id="monerisBar" style="width: 85%;"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- The 3 Core Killers -->
+    <h2 class="section-title">The 3 Major Traps in Merchant Processing</h2>
+    <p class="section-subtitle">Why traditional processors profit off merchant complexity.</p>
+
+    <div class="traps-grid">
+      <!-- Trap 1 -->
+      <div class="trap-card">
+        <div class="trap-badge square">Square's Flaw</div>
+        <h3 class="trap-title">The Interac Debit "Heist"</h3>
+        <p class="trap-desc">
+          In Canada, Interac Debit is a national utility that costs approximately <strong>8¢ to 12¢ flat</strong> wholesale per tap. Square still charges their full <strong>2.6% + 10¢</strong>. On a $100 debit purchase, Square charges $2.70 and pockets the $2.58 spread as pure profit!
+        </p>
+        <div class="trap-metric">
+          <div class="metric-label">$100 Interac Debit Tap Cost</div>
+          <div class="metric-value"><span style="color: #fb7185;">Square: $2.70</span> &nbsp;vs&nbsp; <span style="color: #34d399;">Helcim: $0.14</span></div>
+        </div>
+      </div>
+
+      <!-- Trap 2 -->
+      <div class="trap-card">
+        <div class="trap-badge moneris">Moneris's Flaw</div>
+        <h3 class="trap-title">The Perpetual Terminal Rental</h3>
+        <p class="trap-desc">
+          Moneris and big 5 banks lease payment terminals for <strong>$35 to $60/month</strong> under mandatory 3 to 4-year contracts. Over 4 years, an owner pays <strong>$2,160+</strong> for a piece of hardware that only costs $300 to manufacture!
+        </p>
+        <div class="trap-metric">
+          <div class="metric-label">4-Year Hardware Expense</div>
+          <div class="metric-value"><span style="color: #fb7185;">Moneris: $2,160</span> &nbsp;vs&nbsp; <span style="color: #34d399;">Helcim: $329 (Own it)</span></div>
+        </div>
+      </div>
+
+      <!-- Trap 3 -->
+      <div class="trap-card helcim-card">
+        <div class="trap-badge helcim">Helcim's Superpower</div>
+        <h3 class="trap-title">Automatic Wholesale Volume Tiers</h3>
+        <p class="trap-desc">
+          With legacy processors, you have to threaten to cancel just to get a rate review. Helcim features <strong>automatic volume margin discounts</strong>. As your monthly sales grow from $25k to $50k to $100k+, your processing markup decreases automatically without asking.
+        </p>
+        <div class="trap-metric">
+          <div class="metric-label">Software & Monthly Account Fees</div>
+          <div class="metric-value"><span style="color: #34d399;">$0.00 / Month Forever</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Detailed Head-to-Head Table -->
+    <h2 class="section-title">Feature-by-Feature Blueprint</h2>
+    <p class="section-subtitle">Side-by-side breakdown for Canadian independent business owners.</p>
+
+    <div class="table-card">
+      <div class="table-responsive">
+        <table>
+          <thead>
+            <tr>
+              <th>Feature</th>
+              <th class="highlight-col"><span style="color: #34d399;">🇨🇦 Helcim</span></th>
+              <th>Square</th>
+              <th>Moneris (Big Banks)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="feature-label">Pricing Model</td>
+              <td class="highlight-col"><span class="pill-win">True Interchange-Plus</span></td>
+              <td><span class="pill-loss">Blended Flat-Rate</span></td>
+              <td><span class="pill-danger">Tiered / Non-Qualified</span></td>
+            </tr>
+            <tr>
+              <td class="feature-label">In-Person Debit Fee</td>
+              <td class="highlight-col"><span class="pill-win">Flat ~8¢ - 15¢</span></td>
+              <td><span class="pill-danger">2.6% + 10¢ ($2.70 on $100!)</span></td>
+              <td><span class="pill-loss">12¢ + Batch Fees</span></td>
+            </tr>
+            <tr>
+              <td class="feature-label">In-Person Credit Rate</td>
+              <td class="highlight-col"><span class="pill-win">Cost + 0.40% + 8¢</span></td>
+              <td><span class="pill-loss">2.6% + 10¢</span></td>
+              <td><span class="pill-danger">Advertised 1.6% (Jumps to 3.5%)</span></td>
+            </tr>
+            <tr>
+              <td class="feature-label">Monthly Software / Platform Fee</td>
+              <td class="highlight-col"><span class="pill-win">$0.00 / month</span></td>
+              <td><span class="pill-loss">$0 (Basic) to $29+/mo</span></td>
+              <td><span class="pill-danger">$35 - $70+ / month</span></td>
+            </tr>
+            <tr>
+              <td class="feature-label">Terminal Hardware Model</td>
+              <td class="highlight-col"><span class="pill-win">Own it ($329 one-time)</span></td>
+              <td><span class="pill-win">Own it ($79 - $299)</span></td>
+              <td><span class="pill-danger">Perpetual Monthly Rental</span></td>
+            </tr>
+            <tr>
+              <td class="feature-label">Contract Lock-in & Exit Fees</td>
+              <td class="highlight-col"><span class="pill-win">Zero (Cancel anytime)</span></td>
+              <td><span class="pill-win">Zero (Month-to-month)</span></td>
+              <td><span class="pill-danger">3-4 Year Lock ($500+ penalty)</span></td>
+            </tr>
+            <tr>
+              <td class="feature-label">Automatic Volume Discounts</td>
+              <td class="highlight-col"><span class="pill-win">Yes (Automatic via software)</span></td>
+              <td><span class="pill-loss">No (Negotiate with sales)</span></td>
+              <td><span class="pill-danger">No (Re-sign multi-year deal)</span></td>
+            </tr>
+            <tr>
+              <td class="feature-label">Support Team Location</td>
+              <td class="highlight-col"><span class="pill-win">Calgary, Alberta (Direct Phone)</span></td>
+              <td><span class="pill-loss">Chatbot / Offshore Queue</span></td>
+              <td><span class="pill-loss">Branch Bureaucracy</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Call to Action Card -->
+    <div class="cta-card">
+      <div class="cta-title">Ready for Roncesvalles High-Street Field Research?</div>
+      <p class="cta-sub">
+        Use this interactive sheet directly from your mobile device while speaking to store owners. Show them the savings on screen to instantly build credibility!
+      </p>
+      <div class="cta-actions">
+        <button class="btn-primary" onclick="copyPitch()">
+          Copy 20-Second Street Pitch
+        </button>
+        <a href="javascript:window.print()" class="copy-btn" style="padding: 12px 24px; text-decoration: none;">
+          Print / PDF Export
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast">Pitch copied to clipboard!</div>
+
+  <script>
+    const volSlider = document.getElementById('volSlider');
+    const ticketSlider = document.getElementById('ticketSlider');
+    const debitSlider = document.getElementById('debitSlider');
+
+    const volVal = document.getElementById('volVal');
+    const ticketVal = document.getElementById('ticketVal');
+    const debitVal = document.getElementById('debitVal');
+
+    const annualSavingsEl = document.getElementById('annualSavings');
+    const monthlySavingsEl = document.getElementById('monthlySavings');
+
+    const helcimCostEl = document.getElementById('helcimCost');
+    const squareCostEl = document.getElementById('squareCost');
+    const monerisCostEl = document.getElementById('monerisCost');
+
+    const helcimBar = document.getElementById('helcimBar');
+    const squareBar = document.getElementById('squareBar');
+    const monerisBar = document.getElementById('monerisBar');
+
+    function updateCalculations() {
+      const volume = parseFloat(volSlider.value);
+      const ticket = parseFloat(ticketSlider.value);
+      const debitPct = parseFloat(debitSlider.value) / 100;
+      const creditPct = 1 - debitPct;
+
+      volVal.textContent = `$${volume.toLocaleString()} / mo`;
+      ticketVal.textContent = `$${ticket.toFixed(2)}`;
+      debitVal.textContent = `${Math.round(debitPct * 100)}% Debit`;
+
+      const numTransactions = Math.max(1, volume / ticket);
+
+      // --- 1. SQUARE COST ---
+      // 2.6% on volume + $0.10 per transaction (Debit and Credit treated same)
+      const squareCost = (volume * 0.026) + (numTransactions * 0.10);
+
+      // --- 2. HELCIM COST ---
+      // Debit: Interchange ($0.05) + Helcim fee ($0.08) = ~$0.13 flat per debit transaction
+      const debitTransactions = numTransactions * debitPct;
+      const helcimDebitCost = debitTransactions * 0.14;
+
+      // Credit: Interchange (~1.45% blended) + Helcim margin (0.40% + $0.08) = ~1.85% + $0.08
+      const creditVolume = volume * creditPct;
+      const creditTransactions = numTransactions * creditPct;
+      const helcimCreditCost = (creditVolume * 0.0185) + (creditTransactions * 0.08);
+
+      const helcimCost = helcimDebitCost + helcimCreditCost;
+
+      // --- 3. MONERIS COST ---
+      // Debit: $0.12 + $0.03 batch = $0.15 flat
+      // Credit: Advertised 1.6% but rewards/corporate hit "non-qual" surcharges (~2.35% avg)
+      // Terminal rental: $45.00/mo flat
+      const monerisDebitCost = debitTransactions * 0.16;
+      const monerisCreditCost = (creditVolume * 0.0235) + (creditTransactions * 0.06);
+      const monerisRental = 45.00;
+      const monerisCost = monerisDebitCost + monerisCreditCost + monerisRental;
+
+      // Render Cost Values
+      helcimCostEl.textContent = `$${Math.round(helcimCost).toLocaleString()} / mo`;
+      squareCostEl.textContent = `$${Math.round(squareCost).toLocaleString()} / mo`;
+      monerisCostEl.textContent = `$${Math.round(monerisCost).toLocaleString()} / mo`;
+
+      // Savings
+      const monthlySavedVsSquare = Math.max(0, squareCost - helcimCost);
+      const annualSaved = monthlySavedVsSquare * 12;
+
+      annualSavingsEl.textContent = `$${Math.round(annualSaved).toLocaleString()} / yr`;
+      monthlySavingsEl.textContent = `That's ≈ $${Math.round(monthlySavedVsSquare).toLocaleString()} saved every single month!`;
+
+      // Bar Scaling (Relative to max)
+      const maxCost = Math.max(squareCost, monerisCost, helcimCost);
+      helcimBar.style.width = `${Math.min(100, Math.max(12, (helcimCost / maxCost) * 100))}%`;
+      squareBar.style.width = `${Math.min(100, Math.max(12, (squareCost / maxCost) * 100))}%`;
+      monerisBar.style.width = `${Math.min(100, Math.max(12, (monerisCost / maxCost) * 100))}%`;
+    }
+
+    volSlider.addEventListener('input', updateCalculations);
+    ticketSlider.addEventListener('input', updateCalculations);
+    debitSlider.addEventListener('input', updateCalculations);
+
+    // Initial Run
+    updateCalculations();
+
+    function copyPitch() {
+      const text = document.getElementById('pitchText').innerText.trim();
+      navigator.clipboard.writeText(text).then(() => {
+        const toast = document.getElementById('toast');
+        toast.classList.add('show');
+        setTimeout(() => toast.classList.remove('show'), 2500);
+      });
+    }
+  </script>
+</body>
+</html>

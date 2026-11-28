@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sovereign Mint Studio — Dual-Pane Chat + Attached Terminal + Tiered Memory</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+          colors: {
+            term: {
+              bg: '#181b22',
+              surface: '#1f242e',
+              border: '#2b3240',
+              header: '#242a36',
+              text: '#d8dee9',
+              muted: '#727e96',
+              prompt: '#81a1c1',
+              cmd: '#88c0d0',
+              accent: '#8fbcbb',
+              output: '#a3be8c',
+              error: '#bf616a',
+              cursor: '#5e81ac'
+            },
+            pastel: {
+              mint: '#eaf5ee',
+              mintBorder: '#c3e6cb',
+              mintText: '#1e5e3a',
+              blue: '#edf4fc',
+              blueBorder: '#cfe2f8',
+              blueText: '#1a4975',
+              lavender: '#f3effa',
+              lavenderBorder: '#dfd2f5',
+              lavenderText: '#4c2d77',
+              peach: '#fdf2eb',
+              peachBorder: '#f9d8c2',
+              peachText: '#873e15',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(0, 0, 0, 0.12); border-radius: 9999px; }
+    .term-scroll::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.12); }
+  </style>
+</head>
+<body class="bg-neutral-900 text-neutral-800 font-sans antialiased select-none h-screen w-screen overflow-hidden flex flex-col justify-between relative">
+
+  <!-- ========================================================================= -->
+  <!-- TOP TOOLBAR: DESKTOP SIMULATOR CONTROLS                                  -->
+  <!-- ========================================================================= -->
+  <header class="h-11 bg-neutral-950 border-b border-neutral-800 px-4 flex items-center justify-between z-50 text-xs text-neutral-300">
+    <div class="flex items-center gap-3">
+      <div class="flex items-center gap-2">
+        <span class="inline-block w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse"></span>
+        <span class="font-semibold text-white tracking-wide">MINT SOVEREIGN DESKTOP</span>
+      </div>
+      <span class="text-neutral-600">|</span>
+      <span class="text-neutral-400">Attached Terminal Architecture + Tiered Perpetual Memory</span>
+    </div>
+
+    <div class="flex items-center gap-3">
+      <!-- Memory Vault Quick Button -->
+      <button onclick="toggleMemoryVaultModal()" class="px-2.5 py-1 rounded-lg bg-neutral-900 border border-neutral-700 hover:border-emerald-500/50 text-neutral-200 text-xs flex items-center gap-1.5 transition-colors">
+        <span>🧠 Memory Vault</span>
+        <span class="font-mono text-emerald-400 text-[10px]">~/sovereign/</span>
+      </button>
+
+      <!-- Isolated Mode Toggle -->
+      <button onclick="toggleDesktopMode()" class="px-2.5 py-1 rounded-lg border border-neutral-700 bg-neutral-900 hover:bg-neutral-800 text-neutral-200 text-xs flex items-center gap-1.5 transition-colors">
+        <span id="lblMode">Desktop Backdrop</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ========================================================================= -->
+  <!-- MAIN WORKSPACE: CINNAMON DESKTOP SIMULATOR                                -->
+  <!-- ========================================================================= -->
+  <main id="desktopCanvas" class="flex-1 relative w-full h-[calc(100vh-44px-40px)] bg-cover bg-center overflow-hidden flex items-center justify-center p-4 transition-all duration-300"
+        style="background-image: url('https://linuxmint-installation-guide.readthedocs.io/en/latest/_images/cinnamon.png');">
+    
+    <div id="desktopDimmer" class="absolute inset-0 bg-neutral-950/30 backdrop-blur-[1px] transition-opacity"></div>
+
+    <!-- ======================================================================= -->
+    <!-- THE DUAL-PANE SOVEREIGN STUDIO WINDOW                                  -->
+    <!-- ======================================================================= -->
+    <div id="studioWindow" class="relative w-[1060px] max-w-[96vw] h-[680px] max-h-[90vh] bg-white rounded-3xl shadow-2xl border border-neutral-200/90 flex flex-col z-40 overflow-hidden transition-all duration-300">
+      
+      <!-- WINDOW TITLEBAR & CONTROL HEADER -->
+      <div class="h-14 px-5 bg-gradient-to-b from-white to-neutral-50/80 border-b border-neutral-200/80 flex items-center justify-between shrink-0">
+        
+        <!-- Left: Branding & Model Selector Dropdown -->
+        <div class="flex items-center gap-3">
+          <div class="w-8 h-8 rounded-xl bg-gradient-to-tr from-emerald-100 to-teal-50 border border-emerald-200 flex items-center justify-center shadow-xs">
+            <svg class="w-4 h-4 text-emerald-700" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" /></svg>
+          </div>
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="text-sm font-bold text-neutral-900 tracking-tight">Mint OS Copilot</span>
+              
+              <!-- MODEL SELECTOR DROPDOWN (FAST VS FRONTIER HEAVY) -->
+              <div class="relative">
+                <button id="btnModelDropdown" onclick="toggleModelDropdown()" class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-indigo-50 text-indigo-900 border border-indigo-200 hover:bg-indigo-100 flex items-center gap-1 transition-colors">
+                  <span id="lblActiveModel">✨ Gemini 2.0 Flash</span>
+                  <svg class="w-3 h-3 text-indigo-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                </button>
+
+                <!-- Model Choice Dropdown -->
+                <div id="modelMenu" class="hidden absolute top-7 left-0 w-64 bg-neutral-900 border border-neutral-800 rounded-2xl shadow-2xl p-1.5 z-50 text-neutral-200 text-xs">
+                  <div class="px-2 py-1 text-[10px] uppercase font-bold text-neutral-500 tracking-wider">Fast Everyday Tier</div>
+                  <div onclick="selectModel('✨ Gemini 2.0 Flash', 'sub-second • everyday')" class="p-2 rounded-xl hover:bg-neutral-800 cursor-pointer flex items-center justify-between">
+                    <div>
+                      <div class="font-medium text-white">Gemini 2.0 Flash</div>
+                      <div class="text-[10px] text-neutral-400">Sub-second, near-zero cost</div>
+                    </div>
+                    <span id="chkM1" class="text-emerald-400 font-bold">✓</span>
+                  </div>
+                  <div onclick="selectModel('⚡ DeepSeek-V3', 'terminal & script specialist')" class="p-2 rounded-xl hover:bg-neutral-800 cursor-pointer flex items-center justify-between">
+                    <div>
+                      <div class="font-medium text-white">DeepSeek-V3</div>
+                      <div class="text-[10px] text-neutral-400">Fast Linux scripting & bash logic</div>
+                    </div>
+                    <span id="chkM2" class="hidden text-emerald-400 font-bold">✓</span>
+                  </div>
+
+                  <div class="px-2 pt-2 pb-1 text-[10px] uppercase font-bold text-purple-400 tracking-wider border-t border-neutral-800 mt-1">Frontier Heavy Reasoning</div>
+                  <div onclick="selectModel('🧠 Gemini 4 Argon', 'frontier heavy • complex code')" class="p-2 rounded-xl hover:bg-neutral-800 cursor-pointer flex items-center justify-between">
+                    <div>
+                      <div class="font-medium text-purple-300">Gemini 4 Argon</div>
+                      <div class="text-[10px] text-neutral-400">Deep reasoning & multi-file coding</div>
+                    </div>
+                    <span id="chkM3" class="hidden text-emerald-400 font-bold">✓</span>
+                  </div>
+                  <div onclick="selectModel('🔬 DeepSeek 4.1', 'deep mathematical & logic')" class="p-2 rounded-xl hover:bg-neutral-800 cursor-pointer flex items-center justify-between">
+                    <div>
+                      <div class="font-medium text-purple-300">DeepSeek 4.1 (Reasoner)</div>
+                      <div class="text-[10px] text-neutral-400">Exhaustive reasoning chain-of-thought</div>
+                    </div>
+                    <span id="chkM4" class="hidden text-emerald-400 font-bold">✓</span>
+                  </div>
+
+                  <div class="px-2 pt-2 pb-1 text-[10px] uppercase font-bold text-amber-400 tracking-wider border-t border-neutral-800 mt-1">Air-Gapped Local</div>
+                  <div onclick="selectModel('🔒 Local Ollama (Ready)', '100% offline private')" class="p-2 rounded-xl hover:bg-neutral-800 cursor-pointer flex items-center justify-between">
+                    <div>
+                      <div class="font-medium text-amber-300">Local (Ollama 3B)</div>
+                      <div class="text-[10px] text-neutral-400">100% offline on local CPU/GPU</div>
+                    </div>
+                    <span id="chkM5" class="hidden text-emerald-400 font-bold">✓</span>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+            <div class="flex items-center gap-2 text-[11px] text-neutral-500">
+              <span class="inline-block w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+              <span id="lblModelLatency">Gemini 2.0 Flash • 14ms API</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Center: Human-in-the-Loop Mode Selector -->
+        <div class="relative">
+          <div class="flex items-center gap-2 bg-neutral-100/90 border border-neutral-200/90 rounded-2xl p-1 shadow-2xs">
+            <span class="text-[11px] font-medium text-neutral-500 pl-2">Mode:</span>
+            
+            <button id="btnModeDropdown" onclick="toggleModeDropdown()" class="flex items-center gap-2 bg-white px-3 py-1.5 rounded-xl border border-neutral-200 text-xs font-semibold text-neutral-900 shadow-2xs hover:bg-neutral-50 transition-colors">
+              <span id="lblCurrentMode">Request Review</span>
+              <svg class="w-3.5 h-3.5 text-neutral-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+            </button>
+          </div>
+
+          <!-- DROPDOWN MENU -->
+          <div id="modeMenu" class="hidden absolute top-12 left-0 w-64 bg-neutral-900 border border-neutral-800 rounded-2xl shadow-2xl p-1.5 z-50 text-neutral-200 text-xs">
+            <div onclick="selectMode('Request Review', 'Every command requires approval.')" class="p-2.5 rounded-xl hover:bg-neutral-800 cursor-pointer flex items-start justify-between transition-colors">
+              <div>
+                <div class="font-semibold text-white">Request Review</div>
+                <div class="text-[11px] text-neutral-400 mt-0.5">Every command requires approval.</div>
+              </div>
+              <span id="checkReview" class="text-emerald-400 font-bold text-sm">✓</span>
+            </div>
+            <div onclick="selectMode('Default', 'Ask before sensitive operations.')" class="p-2.5 rounded-xl hover:bg-neutral-800 cursor-pointer flex items-start justify-between transition-colors">
+              <div>
+                <div class="font-semibold text-white">Default</div>
+                <div class="text-[11px] text-neutral-400 mt-0.5">Ask before sensitive operations.</div>
+              </div>
+              <span id="checkDefault" class="hidden text-emerald-400 font-bold text-sm">✓</span>
+            </div>
+            <div onclick="selectMode('Auto (Preview)', 'Automatically decide if commands run.')" class="p-2.5 rounded-xl hover:bg-neutral-800 cursor-pointer flex items-start justify-between transition-colors">
+              <div>
+                <div class="font-semibold text-white">Auto (Preview)</div>
+                <div class="text-[11px] text-neutral-400 mt-0.5">Automatically decide if commands run.</div>
+              </div>
+              <span id="checkAuto" class="hidden text-emerald-400 font-bold text-sm">✓</span>
+            </div>
+            <div onclick="selectMode('Turbo', 'Run all commands without restrictions.')" class="p-2.5 rounded-xl hover:bg-neutral-800 cursor-pointer flex items-start justify-between transition-colors border-t border-neutral-800/80 mt-1">
+              <div>
+                <div class="font-semibold text-amber-300">Turbo</div>
+                <div class="text-[11px] text-neutral-400 mt-0.5">Run all commands without restrictions.</div>
+              </div>
+              <span id="checkTurbo" class="hidden text-emerald-400 font-bold text-sm">✓</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Window Actions -->
+        <div class="flex items-center gap-1.5 text-neutral-400">
+          <button title="Settings" class="p-2 rounded-xl hover:bg-neutral-100 hover:text-neutral-700 transition-colors">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"></path></svg>
+          </button>
+          <button title="Minimize" class="p-2 rounded-xl hover:bg-neutral-100 hover:text-neutral-700 transition-colors">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 12H4"></path></svg>
+          </button>
+        </div>
+
+      </div>
+
+      <!-- MAIN DUAL-PANE BODY -->
+      <div class="flex-1 flex overflow-hidden relative">
+        
+        <!-- LEFT PANE: CONVERSATION & HUMAN REVIEW -->
+        <div class="w-1/2 flex flex-col border-r border-neutral-200/80 bg-neutral-50/40">
+          
+          <!-- Persistent Memory Bar with Folder Tree Hint -->
+          <div class="px-4 py-2 bg-neutral-100/70 border-b border-neutral-200/60 flex items-center justify-between text-[11px] text-neutral-600">
+            <span class="flex items-center gap-1.5 cursor-pointer hover:text-neutral-900 transition-colors" onclick="toggleMemoryVaultModal()">
+              <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+              <span>Vault: <span class="font-mono text-neutral-800 font-semibold">~/sovereign/</span> (MEMORY.md + 4 folders)</span>
+            </span>
+            <button onclick="toggleMemoryVaultModal()" class="text-emerald-700 hover:underline text-[10px] font-semibold">
+              Inspect Vault ↗
+            </button>
+          </div>
+
+          <!-- Chat Messages -->
+          <div id="chatFeed" class="flex-1 overflow-y-auto p-4 space-y-4 text-xs leading-relaxed">
+            
+            <!-- Agent Welcome -->
+            <div class="flex items-start gap-2.5">
+              <div class="w-7 h-7 rounded-xl bg-pastel-mint border border-pastel-mintBorder flex items-center justify-center shrink-0 text-pastel-mintText font-bold text-[11px]">
+                OS
+              </div>
+              <div class="bg-white border border-neutral-200/80 rounded-2xl rounded-tl-sm p-3.5 shadow-2xs text-neutral-700 max-w-[90%]">
+                <p class="font-medium text-neutral-900 mb-1">Attached Terminal &amp; Memory Vault Ready ⚡</p>
+                <p>I have direct control of the terminal on the right. System actions, hardware changes, and project notes are automatically archived into <span class="font-mono text-neutral-800">~/sovereign/memories/</span> so I learn your setup over time.</p>
+              </div>
+            </div>
+
+            <!-- User Query -->
+            <div class="flex items-start justify-end gap-2.5">
+              <div class="bg-pastel-blue border border-pastel-blueBorder text-pastel-blueText rounded-2xl rounded-tr-sm p-3.5 shadow-2xs max-w-[85%] font-medium">
+                My USB Seagate drive is showing up as read-only. How can I write files to it?
+              </div>
+              <div class="w-7 h-7 rounded-xl bg-blue-100 border border-blue-200 flex items-center justify-center shrink-0 text-blue-800 font-bold text-[11px]">
+                You
+              </div>
+            </div>
+
+            <!-- Agent Plan & Human-in-the-Loop Review Card -->
+            <div class="flex items-start gap-2.5">
+              <div class="w-7 h-7 rounded-xl bg-pastel-mint border border-pastel-mintBorder flex items-center justify-center shrink-0 text-pastel-mintText font-bold text-[11px]">
+                OS
+              </div>
+              <div class="space-y-2.5 w-[90%]">
+                <div class="bg-white border border-neutral-200/80 rounded-2xl rounded-tl-sm p-3.5 shadow-2xs text-neutral-700 space-y-1.5">
+                  <p>Your drive has a dirty NTFS flag. I'm ready to repair and remount it in read-write mode, then log the mount point to your perpetual hardware memory.</p>
+                </div>
+
+                <!-- APPROVAL CARD -->
+                <div class="bg-white border-2 border-amber-300/80 rounded-2xl p-3.5 shadow-sm space-y-2.5">
+                  <div class="flex items-center justify-between">
+                    <span class="text-[10px] font-bold uppercase tracking-wider text-amber-700 flex items-center gap-1.5">
+                      <span class="w-2 h-2 rounded-full bg-amber-500 animate-ping"></span>
+                      APPROVAL REQUIRED BEFORE EXECUTION
+                    </span>
+                    <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-amber-50 text-amber-800 border border-amber-200">
+                      Requires sudo
+                    </span>
+                  </div>
+
+                  <div class="p-2.5 rounded-xl bg-term-bg text-term-cmd font-mono text-[11px] border border-term-border overflow-x-auto">
+                    sudo ntfsfix -b -d /dev/sdb1 &amp;&amp; sudo mount -o remount,rw /media/$USER/*
+                  </div>
+
+                  <div class="flex items-center gap-2 pt-1">
+                    <button id="btnApprove" onclick="approveAndExecute()" class="flex-1 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-xs flex items-center justify-center gap-1.5 shadow-sm transition-all">
+                      <span>✓ Approve &amp; Execute</span>
+                    </button>
+                    <button onclick="rejectAction()" class="px-3 py-2 rounded-xl border border-neutral-200 hover:bg-neutral-50 text-neutral-600 text-xs font-medium transition-colors">
+                      Reject
+                    </button>
+                  </div>
+                </div>
+
+                <!-- Execution status check -->
+                <div id="leftSuccess" class="hidden p-2.5 rounded-xl bg-pastel-mint border border-pastel-mintBorder text-pastel-mintText text-xs flex items-center gap-2">
+                  <svg class="w-4 h-4 text-emerald-600 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                  <span>Executed on Attached Terminal! Drive is now read/write. Updated <span class="font-mono">MEMORY.md</span> and logged to <span class="font-mono">reports/drives.md</span>.</span>
+                </div>
+
+              </div>
+            </div>
+
+          </div>
+
+          <!-- Chat Input -->
+          <div class="p-3.5 border-t border-neutral-200/80 bg-white">
+            <div class="relative flex items-center">
+              <input type="text" placeholder="Type instructions or questions..." class="w-full pl-4 pr-20 py-2.5 bg-neutral-50 border border-neutral-200 rounded-xl text-xs text-neutral-800 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 shadow-inner" />
+              <button class="absolute right-1.5 px-3 py-1.5 rounded-lg bg-neutral-900 text-white text-xs font-semibold hover:bg-neutral-800 transition-colors">
+                Send
+              </button>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- RIGHT PANE: ATTACHED REAL-TIME TERMINAL -->
+        <div class="w-1/2 bg-term-bg flex flex-col font-mono text-xs">
+          
+          <div class="h-9 px-4 bg-term-header border-b border-term-border flex items-center justify-between text-neutral-400 text-[11px] shrink-0">
+            <div class="flex items-center gap-2">
+              <span class="w-2.5 h-2.5 rounded-full bg-red-500/80"></span>
+              <span class="w-2.5 h-2.5 rounded-full bg-amber-500/80"></span>
+              <span class="w-2.5 h-2.5 rounded-full bg-emerald-500/80"></span>
+              <span class="pl-2 font-medium text-term-text">bash — attached pseudo-terminal (/dev/pts/1)</span>
+            </div>
+            <div class="flex items-center gap-2 text-[10px]">
+              <span class="inline-block w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+              <span class="text-neutral-400">Agent PID: 2481</span>
+            </div>
+          </div>
+
+          <div id="termScreen" class="term-scroll flex-1 p-4 overflow-y-auto space-y-2 text-term-text leading-relaxed text-[11px]">
+            <div><span class="text-neutral-500">Last login: Mon Nov 9 12:45:00 on pts/1</span></div>
+            <div><span class="text-term-prompt">mint@optiplex:~$</span> <span class="text-term-muted">uname -srm</span></div>
+            <div class="text-term-muted">Linux 6.8.0-45-generic x86_64</div>
+            <br>
+            <div><span class="text-term-prompt">mint@optiplex:~$</span> <span class="text-term-muted">lsblk -o NAME,FSTYPE,SIZE,MOUNTPOINT</span></div>
+            <div class="text-neutral-300 font-mono">
+              NAME   FSTYPE   SIZE MOUNTPOINT<br>
+              sda           238.5G <br>
+              ├─sda1 vfat     512M /boot/efi<br>
+              └─sda2 ext4     238G /<br>
+              sdb             1.8T <br>
+              └─sdb1 ntfs     1.8T /media/mint/Seagate
+            </div>
+            
+            <div id="termExecBlock" class="hidden mt-3 pt-3 border-t border-term-border space-y-1">
+              <div><span class="text-term-prompt font-bold">mint@optiplex:~$</span> <span class="text-term-cmd font-bold">sudo ntfsfix -b -d /dev/sdb1 &amp;&amp; sudo mount -o remount,rw /media/mint/Seagate</span></div>
+              <div class="text-term-output">Mounting volume... OK</div>
+              <div class="text-term-output">Processing '$MFT' and '$MFTMirr'... OK</div>
+              <div class="text-term-output">Checking dirty flag... Cleaned.</div>
+              <div class="text-term-output">NTFS partition clean. Remounted in read-write mode.</div>
+              <div class="text-emerald-400 font-bold">Process completed with status 0.</div>
+              <div><span class="text-term-prompt">mint@optiplex:~$</span> <span class="inline-block w-2 h-3.5 bg-term-cmd animate-pulse align-middle"></span></div>
+            </div>
+          </div>
+
+          <div class="h-8 px-4 bg-term-header border-t border-term-border flex items-center justify-between text-[10px] text-neutral-400 shrink-0">
+            <span class="flex items-center gap-1.5">
+              <span id="termStateDot" class="w-1.5 h-1.5 rounded-full bg-amber-400"></span>
+              <span id="termStateText">Awaiting operator review...</span>
+            </span>
+            <span class="font-mono">UTF-8 • 80x24</span>
+          </div>
+
+        </div>
+
+        <!-- =================================================================== -->
+        <!-- OVERLAY: PERPETUAL MEMORY VAULT INSPECTOR MODAL                     -->
+        <!-- =================================================================== -->
+        <div id="memoryVaultModal" class="hidden absolute inset-0 bg-neutral-950/70 backdrop-blur-sm z-50 flex items-center justify-center p-6">
+          <div class="w-full max-w-2xl bg-white rounded-3xl border border-neutral-200 shadow-2xl overflow-hidden flex flex-col max-h-[85vh]">
+            
+            <!-- Modal Header -->
+            <div class="px-5 py-4 border-b border-neutral-200 flex items-center justify-between bg-neutral-50/80">
+              <div class="flex items-center gap-2">
+                <div class="w-7 h-7 rounded-xl bg-emerald-100 text-emerald-800 flex items-center justify-center font-bold text-xs">
+                  🧠
+                </div>
+                <div>
+                  <h3 class="text-sm font-bold text-neutral-900">Perpetual Memory Vault</h3>
+                  <p class="text-[11px] text-neutral-500 font-mono">~/sovereign/ (On-Disk Markdown Knowledge)</p>
+                </div>
+              </div>
+              <button onclick="toggleMemoryVaultModal()" class="text-neutral-400 hover:text-neutral-700 text-sm font-bold p-1.5">✕</button>
+            </div>
+
+            <!-- Modal Content: Folder Tree & File Previews -->
+            <div class="p-5 overflow-y-auto space-y-4 text-xs">
+              
+              <!-- System Steering & Governance Files -->
+              <div>
+                <h4 class="text-[11px] font-bold uppercase tracking-wider text-neutral-400 mb-2">System Steering &amp; Antigravity Rules (`.agents/` &amp; Pillars)</h4>
+                <div class="grid grid-cols-4 gap-2">
+                  <div class="p-2.5 rounded-2xl border border-neutral-300 bg-neutral-100/80">
+                    <div class="font-mono font-bold text-neutral-900 text-[11px]">.agents/AGENTS.md</div>
+                    <div class="text-[10px] text-neutral-600 mt-0.5">Antigravity Rule Root</div>
+                    <div class="text-[9px] text-neutral-500 mt-1">Rule 6, 10, 14, 17 auto-loaded</div>
+                  </div>
+                  <div class="p-2.5 rounded-2xl border border-emerald-200 bg-pastel-mint">
+                    <div class="font-mono font-bold text-emerald-900 text-[11px]">MEMORY.md</div>
+                    <div class="text-[10px] text-emerald-700 mt-0.5">&lt;40 Lines Capped</div>
+                    <div class="text-[9px] text-neutral-600 mt-1">Hardware specs, devices, state</div>
+                  </div>
+                  <div class="p-2.5 rounded-2xl border border-blue-200 bg-pastel-blue">
+                    <div class="font-mono font-bold text-blue-900 text-[11px]">USER.md &amp; SOUL.md</div>
+                    <div class="text-[10px] text-blue-700 mt-0.5">Persona &amp; Philosophy</div>
+                    <div class="text-[9px] text-neutral-600 mt-1">Plain English • Zero jargon</div>
+                  </div>
+                  <div class="p-2.5 rounded-2xl border border-purple-200 bg-pastel-lavender">
+                    <div class="font-mono font-bold text-purple-900 text-[11px]">legacy/ (Rule 6)</div>
+                    <div class="text-[10px] text-purple-700 mt-0.5">Zero Deletion Vault</div>
+                    <div class="text-[9px] text-neutral-600 mt-1">Files moved, never deleted</div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Sub-Vaults -->
+              <div>
+                <h4 class="text-[11px] font-bold uppercase tracking-wider text-neutral-400 mb-2">Categorized Memory Sub-Vaults (`memories/`)</h4>
+                <div class="space-y-1.5 font-mono text-[11px]">
+                  <div class="p-2.5 rounded-xl bg-neutral-50 border border-neutral-200 flex items-center justify-between">
+                    <span class="flex items-center gap-2">
+                      <span class="text-amber-500 font-bold">📁</span>
+                      <span class="font-bold text-neutral-800">memories/briefs/</span>
+                      <span class="text-neutral-400 text-[10px]">Morning reviews &amp; executive daily summaries</span>
+                    </span>
+                    <span class="text-neutral-500 text-[10px]">7 briefs logged</span>
+                  </div>
+                  <div class="p-2.5 rounded-xl bg-neutral-50 border border-neutral-200 flex items-center justify-between">
+                    <span class="flex items-center gap-2">
+                      <span class="text-blue-500 font-bold">📁</span>
+                      <span class="font-bold text-neutral-800">memories/conversations/</span>
+                      <span class="text-neutral-400 text-[10px]">Full timestamped chat transcripts (`YYYY-MM-DD.jsonl`)</span>
+                    </span>
+                    <span class="text-neutral-500 text-[10px]">3 sessions</span>
+                  </div>
+                  <div class="p-2.5 rounded-xl bg-neutral-50 border border-neutral-200 flex items-center justify-between">
+                    <span class="flex items-center gap-2">
+                      <span class="text-emerald-500 font-bold">📁</span>
+                      <span class="font-bold text-neutral-800">memories/reports/</span>
+                      <span class="text-neutral-400 text-[10px]">Hardware scans, disk audits, system_history.md</span>
+                    </span>
+                    <span class="text-neutral-500 text-[10px]">4 reports</span>
+                  </div>
+                  <div class="p-2.5 rounded-xl bg-neutral-50 border border-neutral-200 flex items-center justify-between">
+                    <span class="flex items-center gap-2">
+                      <span class="text-purple-500 font-bold">📁</span>
+                      <span class="font-bold text-neutral-800">memories/notes/</span>
+                      <span class="text-neutral-400 text-[10px]">Drafted emails, terminal cheat sheets, project ideas</span>
+                    </span>
+                    <span class="text-neutral-500 text-[10px]">12 notes</span>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+
+            <!-- Modal Footer -->
+            <div class="px-5 py-3 border-t border-neutral-200 bg-neutral-50 flex items-center justify-between text-[11px] text-neutral-500">
+              <span>All files are standard local Markdown. 100% portable and private.</span>
+              <button onclick="toggleMemoryVaultModal()" class="px-3 py-1.5 rounded-xl bg-neutral-900 text-white font-medium hover:bg-neutral-800 transition-colors">
+                Done
+              </button>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+
+  </main>
+
+  <!-- ========================================================================= -->
+  <!-- CINNAMON BOTTOM PANEL SIMULATION                                          -->
+  <!-- ========================================================================= -->
+  <footer class="h-10 bg-neutral-900 border-t border-neutral-800 px-3 flex items-center justify-between z-50 text-neutral-300 text-xs">
+    <div class="flex items-center gap-3">
+      <div class="flex items-center gap-2 px-2.5 py-1 rounded-md bg-emerald-700 text-white font-bold cursor-pointer">
+        <span>Menu</span>
+      </div>
+      <div class="flex items-center gap-2 text-neutral-400">
+        <span class="cursor-pointer">📁</span>
+        <span class="cursor-pointer">🦊</span>
+        <span class="text-emerald-400 cursor-pointer font-bold border-b-2 border-emerald-400">💻 Sovereign Studio</span>
+      </div>
+    </div>
+    <div class="flex items-center gap-4 text-xs text-neutral-400">
+      <div class="flex items-center gap-2">
+        <span>📶</span>
+        <span>🔊</span>
+      </div>
+      <div class="text-neutral-200 font-medium">
+        <span>Mon Nov 9, 1:15 PM</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ========================================================================= -->
+  <!-- JAVASCRIPT CONTROLLER                                                     -->
+  <!-- ========================================================================= -->
+  <script>
+    let activeMode = 'Request Review';
+    let isIsolated = false;
+
+    function toggleModeDropdown() {
+      document.getElementById('modeMenu').classList.toggle('hidden');
+    }
+
+    function toggleModelDropdown() {
+      document.getElementById('modelMenu').classList.toggle('hidden');
+    }
+
+    function toggleMemoryVaultModal() {
+      document.getElementById('memoryVaultModal').classList.toggle('hidden');
+    }
+
+    function selectModel(modelLabel, latencyText) {
+      document.getElementById('lblActiveModel').innerText = modelLabel;
+      document.getElementById('lblModelLatency').innerText = `${modelLabel.split(' ')[1] || modelLabel} • ${latencyText}`;
+      
+      // Update checkmarks
+      document.getElementById('chkM1').classList.toggle('hidden', !modelLabel.includes('Gemini 2.0'));
+      document.getElementById('chkM2').classList.toggle('hidden', !modelLabel.includes('DeepSeek-V3'));
+      document.getElementById('chkM3').classList.toggle('hidden', !modelLabel.includes('Gemini 4'));
+      document.getElementById('chkM4').classList.toggle('hidden', !modelLabel.includes('DeepSeek 4.1'));
+      document.getElementById('chkM5').classList.toggle('hidden', !modelLabel.includes('Local'));
+
+      document.getElementById('modelMenu').classList.add('hidden');
+    }
+
+    function selectMode(modeName, desc) {
+      activeMode = modeName;
+      document.getElementById('lblCurrentMode').innerText = modeName;
+      
+      document.getElementById('checkReview').classList.toggle('hidden', modeName !== 'Request Review');
+      document.getElementById('checkDefault').classList.toggle('hidden', modeName !== 'Default');
+      document.getElementById('checkAuto').classList.toggle('hidden', modeName !== 'Auto (Preview)');
+      document.getElementById('checkTurbo').classList.toggle('hidden', modeName !== 'Turbo');
+
+      document.getElementById('modeMenu').classList.add('hidden');
+    }
+
+    // Close dropdowns on outside click
+    window.addEventListener('click', function(e) {
+      const bMode = document.getElementById('btnModeDropdown');
+      const mMode = document.getElementById('modeMenu');
+      if (bMode && mMode && !bMode.contains(e.target) && !mMode.contains(e.target)) {
+        mMode.classList.add('hidden');
+      }
+
+      const bModel = document.getElementById('btnModelDropdown');
+      const mModel = document.getElementById('modelMenu');
+      if (bModel && mModel && !bModel.contains(e.target) && !mModel.contains(e.target)) {
+        mModel.classList.add('hidden');
+      }
+    });
+
+    function approveAndExecute() {
+      const btn = document.getElementById('btnApprove');
+      const termBlock = document.getElementById('termExecBlock');
+      const termDot = document.getElementById('termStateDot');
+      const termText = document.getElementById('termStateText');
+      const leftSuccess = document.getElementById('leftSuccess');
+      const termScreen = document.getElementById('termScreen');
+
+      btn.disabled = true;
+      btn.innerHTML = `<span class="inline-block w-3 h-3 border-2 border-white/30 border-t-white rounded-full animate-spin"></span> Executing...`;
+      termDot.className = "w-1.5 h-1.5 rounded-full bg-emerald-400 animate-ping";
+      termText.innerText = "Running bash via PTY...";
+
+      setTimeout(() => {
+        termBlock.classList.remove('hidden');
+        btn.innerHTML = `✓ Approved & Executed`;
+        btn.className = "flex-1 py-2 rounded-xl bg-neutral-800 text-emerald-400 font-semibold text-xs flex items-center justify-center gap-1.5 cursor-default";
+        
+        termDot.className = "w-1.5 h-1.5 rounded-full bg-emerald-400";
+        termText.innerText = "Attached terminal idle (exit code 0)";
+        leftSuccess.classList.remove('hidden');
+
+        termScreen.scrollTop = termScreen.scrollHeight;
+      }, 1100);
+    }
+
+    function rejectAction() {
+      alert("Action rejected by operator. Agent will propose an alternative.");
+    }
+
+    function toggleDesktopMode() {
+      isIsolated = !isIsolated;
+      const canvas = document.getElementById('desktopCanvas');
+      const dimmer = document.getElementById('desktopDimmer');
+      const lbl = document.getElementById('lblMode');
+
+      if (isIsolated) {
+        canvas.style.backgroundImage = 'none';
+        canvas.classList.add('bg-neutral-900');
+        dimmer.classList.add('opacity-0');
+        lbl.innerText = "Show Desktop Backdrop";
+      } else {
+        canvas.style.backgroundImage = "url('https://linuxmint-installation-guide.readthedocs.io/en/latest/_images/cinnamon.png')";
+        canvas.classList.remove('bg-neutral-900');
+        dimmer.classList.remove('opacity-0');
+        lbl.innerText = "Isolated Studio View";
+      }
+    }
+  </script>
+</body>
+</html>

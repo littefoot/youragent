@@ -1,0 +1,22 @@
+[project]
+name = "kairos-agent"
+version = "0.1.0"
+description = "A persistent, self-improving AI agent runtime with a web dashboard, editor, and terminal interface."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "fastapi>=0.100.0",
+    "uvicorn>=0.22.0",
+    "websockets>=11.0",
+    "google-genai>=0.1.0",
+    "pydantic>=2.0",
+    "python-dotenv>=1.0.0",
+    "httpx>=0.24.0",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["kairos_agent"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"

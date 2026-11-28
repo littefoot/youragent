@@ -1,0 +1,48 @@
+# Environment & secrets
+.env
+.env.local
+.env.*.local
+*.pem
+*.key
+
+# Personal memory, notes, uploads & runtime state
+memories/
+notes/
+data/
+kairos_agent/data/
+uploads/
+legacy/
+SESSION_ID.txt
+MOBILE_CHAT.md
+PENDING_PROMPTS.md
+TUNNEL_URL.txt
+tunnel_config.yml
+.daily_brief_report.json
+.market_report.json
+.schedule.json
+.scheduler_state.json
+.mobile_watcher.pid
+
+# Databases & logs
+*.db
+*.sqlite
+*.sqlite3
+*.lance
+*.log
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+dist/
+build/
+*.egg-info/
+
+# Node / Web UI
+web-ui/node_modules/
+web-ui/dist/
+web-ui/.vite/
+.DS_Store
+Thumbs.db
