@@ -5,13 +5,36 @@
 *.pem
 *.key
 
-# Personal memory, notes, uploads & runtime state
-memories/
-notes/
-data/
+# Personal memory, notes, uploads & runtime state (keep folder scaffolding tracked)
+memories/*
+!memories/README.md
+!memories/system_history.md
+!memories/reports/
+!memories/conversations/
+!memories/briefs/
+!memories/legacy/
+memories/reports/*
+!memories/reports/.gitkeep
+memories/conversations/*
+!memories/conversations/.gitkeep
+memories/briefs/*
+!memories/briefs/.gitkeep
+memories/legacy/*
+!memories/legacy/.gitkeep
+
+notes/*
+!notes/INDEX.md
+
+data/*
+!data/README.md
 kairos_agent/data/
-uploads/
-legacy/
+
+uploads/*
+!uploads/.gitkeep
+
+legacy/*
+!legacy/.gitkeep
+
 SESSION_ID.txt
 MOBILE_CHAT.md
 PENDING_PROMPTS.md
