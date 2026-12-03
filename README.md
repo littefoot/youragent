@@ -25,6 +25,18 @@ You do not need any tech background to understand or use this. You just describe
 
 ---
 
+## See the Live UI in Action
+
+Try the interactive demo live at **[protoss.ca/local-ai](https://protoss.ca/local-ai)**.
+
+### 1. Pocket-to-Baremetal AI Orchestrator (Phone -> 4 Parallel Sub-Agent Workers)
+![YourAgent Pocket-to-Baremetal AI Orchestrator UI (protoss.ca/local-ai)](docs/images/ui-local-ai-orchestrator.png)
+
+### 2. Live Mobile Chat + Local 3D Vector Memory Vault (LanceDB)
+![YourAgent Live Chat and 3D Vector Space UI (protoss.ca/local-ai)](docs/images/ui-local-ai-execution.png)
+
+---
+
 ## How It Works: From a Walk to a Shipped Result
 
 ![From Idea on a Walk to Shipped Result (protoss.ca)](docs/images/youragent-walk-to-ship.jpg)
