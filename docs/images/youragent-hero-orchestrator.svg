@@ -1,0 +1,115 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" role="img" aria-label="YourAgent AI CEO Orchestrator Architecture branded by protoss.ca">
+  <!-- Light-themed Swiss editorial canvas matching protoss.ca design tokens -->
+  <defs>
+    <pattern id="dotGrid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#E5E7EB" />
+    </pattern>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#111111" />
+    </marker>
+  </defs>
+
+  <!-- Pure off-white background with subtle architectural dot grid -->
+  <rect width="1280" height="720" fill="#FAFAFA" />
+  <rect width="1280" height="720" fill="url(#dotGrid)" />
+
+  <!-- Top Header Strip -->
+  <g font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+    <!-- Top-left Protoss Boson delta mark + wordmark -->
+    <g transform="translate(56, 44)">
+      <polygon points="14,2 26,24 2,24" fill="none" stroke="#111111" stroke-width="2.2" stroke-linejoin="round" />
+      <circle cx="14" cy="2" r="2.8" fill="#111111" />
+      <circle cx="26" cy="24" r="2.8" fill="#111111" />
+      <circle cx="2" cy="24" r="2.8" fill="#111111" />
+      <text x="38" y="20" font-size="16" font-weight="700" fill="#111111" letter-spacing="0.06em">PROTOSS.CA</text>
+    </g>
+
+    <!-- Top-right TRL 9 badge (widened for safe fallback font rendering on Windows/Linux) -->
+    <g transform="translate(856, 38)">
+      <rect x="0" y="0" width="368" height="36" rx="18" fill="#FFFFFF" stroke="#D1D5DB" stroke-width="1.2" />
+      <circle cx="22" cy="18" r="5" fill="#10B981" />
+      <text x="36" y="23" font-size="12" font-weight="700" fill="#111111" letter-spacing="0.06em">TRL 9 • OPEN SOURCE • WHITE-LABEL</text>
+    </g>
+
+    <!-- Main Headline -->
+    <text x="640" y="132" text-anchor="middle" font-size="38" font-weight="800" fill="#0F172A" letter-spacing="-0.02em">YOURAGENT — THE AI CEO FOR YOUR BUSINESS</text>
+    <text x="640" y="164" text-anchor="middle" font-size="17" font-weight="500" fill="#475569">One plain-English request spins up the exact specialist team you need—on hardware you own.</text>
+
+    <!-- LEFT CARD: YOU (Phone or Laptop) -->
+    <g transform="translate(56, 272)">
+      <rect x="0" y="0" width="248" height="224" rx="16" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5" />
+      <text x="24" y="34" font-size="11.5" font-weight="700" fill="#64748B" letter-spacing="0.08em">01 • YOU</text>
+      <!-- Minimal smartphone icon -->
+      <rect x="96" y="54" width="56" height="92" rx="10" fill="#F8FAFC" stroke="#111111" stroke-width="2" />
+      <line x1="114" y1="64" x2="134" y2="64" stroke="#111111" stroke-width="2" stroke-linecap="round" />
+      <circle cx="124" cy="134" r="3" fill="#111111" />
+      <text x="124" y="176" text-anchor="middle" font-size="17" font-weight="700" fill="#0F172A">Phone or Laptop</text>
+      <text x="124" y="200" text-anchor="middle" font-size="13.5" fill="#475569">"Build it, plan it, or save it."</text>
+    </g>
+
+    <!-- Connector: Left -> Center -->
+    <line x1="304" y1="384" x2="390" y2="384" stroke="#111111" stroke-width="2" marker-end="url(#arrow)" />
+
+    <!-- CENTER HUB: AI CEO ORCHESTRATOR -->
+    <g transform="translate(402, 232)">
+      <rect x="0" y="0" width="328" height="304" rx="20" fill="#FFFFFF" stroke="#111111" stroke-width="2.5" />
+      <rect x="24" y="24" width="144" height="26" rx="13" fill="#ECFDF5" stroke="#10B981" stroke-width="1" />
+      <circle cx="38" cy="37" r="4" fill="#10B981" />
+      <text x="50" y="41" font-size="11" font-weight="700" fill="#065F46" letter-spacing="0.06em">ACTIVE AI CEO</text>
+
+      <text x="24" y="88" font-size="25" font-weight="800" fill="#0F172A">YourAgent Hub</text>
+      <text x="24" y="114" font-size="14.5" fill="#475569">High-level orchestrator running</text>
+      <text x="24" y="134" font-size="14.5" fill="#475569">privately on your own computer.</text>
+
+      <!-- Internal 3-step pills -->
+      <rect x="24" y="158" width="280" height="36" rx="10" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.2" />
+      <text x="40" y="181" font-size="13.5" font-weight="600" fill="#0F172A">1. Reads Your Private Memory</text>
+
+      <rect x="24" y="204" width="280" height="36" rx="10" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.2" />
+      <text x="40" y="227" font-size="13.5" font-weight="600" fill="#0F172A">2. Picks the Best AI Model</text>
+
+      <rect x="24" y="250" width="280" height="36" rx="10" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.2" />
+      <text x="40" y="273" font-size="13.5" font-weight="600" fill="#0F172A">3. Spins Up Specialist Teams</text>
+    </g>
+
+    <!-- Connectors: Center -> 4 Right Specialist Teams -->
+    <path d="M 730 330 C 780 330, 780 248, 824 248" fill="none" stroke="#111111" stroke-width="1.8" marker-end="url(#arrow)" />
+    <path d="M 730 366 C 780 366, 780 344, 824 344" fill="none" stroke="#111111" stroke-width="1.8" marker-end="url(#arrow)" />
+    <path d="M 730 402 C 780 402, 780 440, 824 440" fill="none" stroke="#111111" stroke-width="1.8" marker-end="url(#arrow)" />
+    <path d="M 730 438 C 780 438, 780 536, 824 536" fill="none" stroke="#111111" stroke-width="1.8" marker-end="url(#arrow)" />
+
+    <!-- RIGHT COLUMN: 4 SPECIALIST TEAMS (widened for crisp fallback font clearance) -->
+    <!-- Card 1: Marketing -->
+    <g transform="translate(836, 206)">
+      <rect x="0" y="0" width="392" height="82" rx="14" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5" />
+      <text x="20" y="34" font-size="16" font-weight="700" fill="#0F172A">Marketing &amp; Growth Team</text>
+      <text x="20" y="58" font-size="13" fill="#475569">Campaigns, SEO, outreach &amp; market research</text>
+    </g>
+
+    <!-- Card 2: Website -->
+    <g transform="translate(836, 302)">
+      <rect x="0" y="0" width="392" height="82" rx="14" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5" />
+      <text x="20" y="34" font-size="16" font-weight="700" fill="#0F172A">Website &amp; Storefront Team</text>
+      <text x="20" y="58" font-size="13" fill="#475569">Owned websites, landing pages &amp; online stores</text>
+    </g>
+
+    <!-- Card 3: Space / Deep Engineering -->
+    <g transform="translate(836, 398)">
+      <rect x="0" y="0" width="392" height="82" rx="14" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5" />
+      <text x="20" y="34" font-size="16" font-weight="700" fill="#0F172A">Deep Engineering &amp; Science Team</text>
+      <text x="20" y="58" font-size="13" fill="#475569">Launch trajectories, simulations &amp; custom code</text>
+    </g>
+
+    <!-- Card 4: Walk & Idea Vault -->
+    <g transform="translate(836, 494)">
+      <rect x="0" y="0" width="392" height="82" rx="14" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5" />
+      <text x="20" y="34" font-size="16" font-weight="700" fill="#0F172A">Walk &amp; Idea Memory Vault</text>
+      <text x="20" y="58" font-size="13" fill="#475569">Voice notes, photos &amp; instant private recall</text>
+    </g>
+
+    <!-- Footer Strip -->
+    <line x1="56" y1="646" x2="1224" y2="646" stroke="#E2E8F0" stroke-width="1.2" />
+    <text x="56" y="680" font-size="13.5" font-weight="600" fill="#475569">100% Open Source • Zero Monthly SaaS Rent • Runs on Your Own Hardware</text>
+    <text x="1224" y="680" text-anchor="end" font-size="13.5" font-weight="700" fill="#0F172A">Built by Jared Taylor • protoss.ca</text>
+  </g>
+</svg>
